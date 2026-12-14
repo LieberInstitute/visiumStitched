@@ -1,3 +1,11 @@
+# visiumStitched 1.7.3
+
+BUG FIXES
+
+* Fixed the `R CMD check` NOTE about "no visible binding for global variable"
+in the internal functions `.fit_to_array_lsap()` and `.map_lsap()`, which use
+column names such as `key` and `pxl_row_in_fullres` with `dplyr`.
+
 # visiumStitched 1.7.2
 
 SIGNIFICANT USER-VISIBLE CHANGES

@@ -196,7 +196,8 @@
 #' @keywords internal
 .map_lsap <- function(source_coords, target_coords) {
     ## For R CMD check
-    array_row <- array_col <- NULL
+    array_row <- array_col <- pxl_col_in_fullres <- pxl_row_in_fullres <-
+        pxl_col_in_fullres_rounded <- pxl_row_in_fullres_rounded <- NULL
 
     if (nrow(source_coords) > nrow(target_coords)) {
         cli::cli_abort("Internal bug: cannot fit to a smaller array!")
@@ -269,6 +270,9 @@
 #' @author Nicholas J. Eagles
 #' @keywords internal
 .fit_to_array_lsap <- function(coords, inter_spot_dist_px) {
+    ## For R CMD check
+    key <- capture_area <- pxl_row_in_fullres <- pxl_col_in_fullres <- NULL
+
     #   Build a new Visium-like array encompassing all capture areas
     target_coords <- .construct_array(coords, inter_spot_dist_px)
 
