@@ -38,7 +38,7 @@ object with additional `colData` columns `spe$exclude_overlapping` and
 
 `spe$exclude_overlapping` is `TRUE` for spots with a higher-quality
 overlapping capture area and `FALSE` otherwise.
-[vis_clus](https://rdrr.io/pkg/spatialLIBD/man/vis_clus.html)
+[vis_clus](https://research.libd.org/spatialLIBD/reference/vis_clus.html)
 onlydisplays `FALSE` spots to prevent overplotting in regions of
 overlap. `spe$overlap_key` gives comma-separated strings containing the
 keys of any overlapping spots, and is the empty string otherwise.
@@ -53,7 +53,8 @@ Nicholas J. Eagles
 if (!exists("spe")) {
     spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
 }
-#> 2026-04-01 15:03:39.801849 loading file /github/home/.cache/R/BiocFileCache/524411ae5eee_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
+#> ℹ 2026-12-14 04:48:27 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa5f8c06d7_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
 
 #    Find the mean of the 'sum_umi' metric by capture area to understand
 #    which capture areas will be excluded in regions of overlap

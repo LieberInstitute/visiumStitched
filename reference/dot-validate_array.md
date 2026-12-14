@@ -16,7 +16,7 @@ represents an invalid Visium array.
 
   A [`data.frame()`](https://rdrr.io/r/base/data.frame.html) containing
   `'array_row'` and `'array_col'` columns calculated internally by
-  [`add_array_coords()`](add_array_coords.md).
+  [`add_array_coords()`](https://research.libd.org/visiumStitched/reference/add_array_coords.md).
 
 ## Value
 

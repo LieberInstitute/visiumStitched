@@ -63,7 +63,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> 2026-04-01 15:05:00.732668 loading file /github/home/.cache/R/BiocFileCache/5244364f1fde_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-14 04:50:01 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa14fe1fbe_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -74,7 +75,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> 2026-04-01 15:05:02.920718 loading file /github/home/.cache/R/BiocFileCache/52444fc76ff3_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-14 04:50:04 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa64580925_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -107,12 +109,13 @@ list.files(out_dir)
 #> [11] "V13B23-283_C1.png"                        
 #> [12] "V13B23-283_D1"                            
 #> [13] "V13B23-283_D1.png"                        
-#> [14] "bslib-33c615652fac282942ee0d98dcfba021"   
+#> [14] "bslib-bd8d237305e82e02288376a9dccd6d78"   
 #> [15] "downlit"                                  
-#> [16] "file89a412ef3c98"                         
-#> [17] "file89a448cc94bc"                         
-#> [18] "file89a454861104"                         
-#> [19] "file89a4676af23f"                         
-#> [20] "file89a46ed651cc"                         
-#> [21] "file89a4e1da180"                          
+#> [16] "file8b593421dd9d"                         
+#> [17] "file8b594d331e7c"                         
+#> [18] "file8b5964c2fbba"                         
+#> [19] "file8b596f85c0cc"                         
+#> [20] "file8b5975daa73"                          
+#> [21] "file8b5975e8dd3b"                         
+#> [22] "file8b597ee689a9"                         
 ```

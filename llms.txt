@@ -28,43 +28,41 @@ can be accessed and visualized with
 [`spatialLIBD`](https://research.libd.org/spatialLIBD/) version 1.17.8
 or newer.
 
-``` r
-
-## Check that you have a recent version of spatialLIBD installed
-stopifnot(packageVersion("spatialLIBD") >= "1.17.8")
-
-## Download the spot-level data, which is a SpatialExperiment object
-spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
-#> snapshotDate(): 2024-04-29
-#> 2024-11-08 13:00:48.086572 loading file /users/neagles/.cache/R/BiocFileCache/f5fa60825608_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
-
-## Explore the stitched data
-spe
-#> class: SpatialExperiment 
-#> dim: 26369 13965 
-#> metadata(0):
-#> assays(2): counts logcounts
-#> rownames(26369): ENSG00000238009 ENSG00000241860 ... ENSG00000278817
-#>   ENSG00000277196
-#> rowData names(7): source type ... gene_type gene_search
-#> colnames(13965): AAACAACGAATAGTTC-1_V13B23-283_A1
-#>   AAACAAGTATCTCCCA-1_V13B23-283_A1 ... TTGTTTGTATTACACG-1_V13B23-283_D1
-#>   TTGTTTGTGTAAATTC-1_V13B23-283_D1
-#> colData names(43): sample_id in_tissue ... precast_k16_unstitched
-#>   precast_k24_unstitched
-#> reducedDimNames(1): PCA
-#> mainExpName: NULL
-#> altExpNames(0):
-#> spatialCoords names(2) : pxl_col_in_fullres pxl_row_in_fullres
-#> imgData names(4): sample_id image_id data scaleFactor
-
-## Show clustering results from PRECAST at k = 8
-spatialLIBD::vis_clus(
-    spe,
-    clustervar = "precast_k8_stitched",
-    is_stitched = TRUE
-)
-```
+\
+`## Check that you have a recent version of spatialLIBD installed`\
+[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`packageVersion`](https://rdrr.io/r/utils/packageDescription.html)`(``"spatialLIBD"``)`` ``>=`` ``"1.17.8"``)`\
+\
+`## Download the spot-level data, which is a SpatialExperiment object`\
+`spe`` ``<-`` ``spatialLIBD``::`[`fetch_data`](https://research.libd.org/spatialLIBD/reference/fetch_data.html)`(``type ``=`` ``"visiumStitched_brain_spe"``)`\
+`#> snapshotDate(): 2024-04-29`\
+`#> 2024-11-08 13:00:48.086572 loading file /users/neagles/.cache/R/BiocFileCache/f5fa60825608_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1`\
+\
+`## Explore the stitched data`\
+`spe`\
+`#> class: SpatialExperiment `\
+`#> dim: 26369 13965 `\
+`#> metadata(0):`\
+`#> assays(2): counts logcounts`\
+`#> rownames(26369): ENSG00000238009 ENSG00000241860 ... ENSG00000278817`\
+`#>   ENSG00000277196`\
+`#> rowData names(7): source type ... gene_type gene_search`\
+`#> colnames(13965): AAACAACGAATAGTTC-1_V13B23-283_A1`\
+`#>   AAACAAGTATCTCCCA-1_V13B23-283_A1 ... TTGTTTGTATTACACG-1_V13B23-283_D1`\
+`#>   TTGTTTGTGTAAATTC-1_V13B23-283_D1`\
+`#> colData names(43): sample_id in_tissue ... precast_k16_unstitched`\
+`#>   precast_k24_unstitched`\
+`#> reducedDimNames(1): PCA`\
+`#> mainExpName: NULL`\
+`#> altExpNames(0):`\
+`#> spatialCoords names(2) : pxl_col_in_fullres pxl_row_in_fullres`\
+`#> imgData names(4): sample_id image_id data scaleFactor`\
+\
+`## Show clustering results from PRECAST at k = 8`\
+`spatialLIBD``::`[`vis_clus`](https://research.libd.org/spatialLIBD/reference/vis_clus.html)`(`\
+`    ``spe``,`\
+`    clustervar ``=`` ``"precast_k8_stitched"``,`\
+`    is_stitched ``=`` ``TRUE`\
+`)`
 
 ![](reference/figures/README-example_visiumStitched_brain-1.png)
 
@@ -74,14 +72,12 @@ Get the latest stable `R` release from
 [CRAN](http://cran.r-project.org/). Then install `visiumStitched` from
 Bioconductor using the following code:
 
-``` r
-
-if (!requireNamespace("BiocManager", quietly = TRUE)) {
-    install.packages("BiocManager")
-}
-
-BiocManager::install("visiumStitched")
-```
+\
+`if`` ``(``!`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"BiocManager"``, quietly ``=`` ``TRUE``)``)`` ``{`\
+`    `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`}`\
+\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"visiumStitched"``)`
 
 ## Citation
 
@@ -89,46 +85,44 @@ Below is the citation output from using `citation('visiumStitched')` in
 R. Please run this yourself to check for any updates on how to cite
 **visiumStitched**.
 
-``` r
-
-print(citation("visiumStitched"), bibtex = TRUE)
-#> Warning in packageDescription(pkg = package, lib.loc = dirname(dir)): no
-#> package 'visiumStitched' was found
-#> Eagles NJ, Collado-Torres L (2024). _Enable downstream analysis of
-#> Visium capture areas stitched together with Fiji_.
-#> doi:10.18129/B9.bioc.visiumStitched
-#> <https://doi.org/10.18129/B9.bioc.visiumStitched>,
-#> https://github.com/LieberInstitute/visiumStitched/visiumStitched - R
-#> package version, <http://www.bioconductor.org/packages/visiumStitched>.
-#> 
-#> A BibTeX entry for LaTeX users is
-#> 
-#>   @Manual{,
-#>     title = {Enable downstream analysis of Visium capture areas stitched together with Fiji},
-#>     author = {Nicholas J. Eagles and Leonardo Collado-Torres},
-#>     year = {2024},
-#>     url = {http://www.bioconductor.org/packages/visiumStitched},
-#>     note = {https://github.com/LieberInstitute/visiumStitched/visiumStitched - R package version},
-#>     doi = {10.18129/B9.bioc.visiumStitched},
-#>   }
-#> 
-#> Eagles NJ, Bach S, Tippani M, Ravichandran P, Du Y, Miller RA, Hyde TM,
-#> Page SC, Martinowich K, Collado-Torres L (2024). "visiumStitched." _BMC
-#> Genomics_. doi:10.1186/s12864-024-10991-y
-#> <https://doi.org/10.1186/s12864-024-10991-y>,
-#> <doi.org/10.1186/s12864-024-10991-y>.
-#> 
-#> A BibTeX entry for LaTeX users is
-#> 
-#>   @Article{,
-#>     title = {visiumStitched},
-#>     author = {Nicholas J. Eagles and Svitlana Bach and Madhavi Tippani and Prashanthi Ravichandran and Yufeng Du and Ryan A. Miller and Thomas M. Hyde and Stephanie C. Page and Keri Martinowich and Leonardo Collado-Torres},
-#>     year = {2024},
-#>     journal = {BMC Genomics},
-#>     doi = {10.1186/s12864-024-10991-y},
-#>     url = {doi.org/10.1186/s12864-024-10991-y},
-#>   }
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(`[`citation`](https://rdrr.io/r/utils/citation.html)`(``"visiumStitched"``)``, bibtex ``=`` ``TRUE``)`\
+`#> Warning in packageDescription(pkg = package, lib.loc = dirname(dir)): no`\
+`#> package 'visiumStitched' was found`\
+`#> Eagles NJ, Collado-Torres L (2024). _Enable downstream analysis of`\
+`#> Visium capture areas stitched together with Fiji_.`\
+`#> doi:10.18129/B9.bioc.visiumStitched`\
+`#> <https://doi.org/10.18129/B9.bioc.visiumStitched>,`\
+`#> https://github.com/LieberInstitute/visiumStitched/visiumStitched - R`\
+`#> package version, <http://www.bioconductor.org/packages/visiumStitched>.`\
+`#> `\
+`#> A BibTeX entry for LaTeX users is`\
+`#> `\
+`#>   @Manual{,`\
+`#>     title = {Enable downstream analysis of Visium capture areas stitched together with Fiji},`\
+`#>     author = {Nicholas J. Eagles and Leonardo Collado-Torres},`\
+`#>     year = {2024},`\
+`#>     url = {http://www.bioconductor.org/packages/visiumStitched},`\
+`#>     note = {https://github.com/LieberInstitute/visiumStitched/visiumStitched - R package version},`\
+`#>     doi = {10.18129/B9.bioc.visiumStitched},`\
+`#>   }`\
+`#> `\
+`#> Eagles NJ, Bach S, Tippani M, Ravichandran P, Du Y, Miller RA, Hyde TM,`\
+`#> Page SC, Martinowich K, Collado-Torres L (2024). "visiumStitched." _BMC`\
+`#> Genomics_. doi:10.1186/s12864-024-10991-y`\
+`#> <https://doi.org/10.1186/s12864-024-10991-y>,`\
+`#> <doi.org/10.1186/s12864-024-10991-y>.`\
+`#> `\
+`#> A BibTeX entry for LaTeX users is`\
+`#> `\
+`#>   @Article{,`\
+`#>     title = {visiumStitched},`\
+`#>     author = {Nicholas J. Eagles and Svitlana Bach and Madhavi Tippani and Prashanthi Ravichandran and Yufeng Du and Ryan A. Miller and Thomas M. Hyde and Stephanie C. Page and Keri Martinowich and Leonardo Collado-Torres},`\
+`#>     year = {2024},`\
+`#>     journal = {BMC Genomics},`\
+`#>     doi = {10.1186/s12864-024-10991-y},`\
+`#>     url = {doi.org/10.1186/s12864-024-10991-y},`\
+`#>   }`
 
 Please note that the `visiumStitched` was only made possible thanks to
 many other R and bioinformatics software authors, which are cited either
@@ -173,34 +167,39 @@ This package was developed using
 
 ## All functions
 
-- [`add_array_coords()`](add_array_coords.md) :
+- [`add_array_coords()`](https://research.libd.org/visiumStitched/reference/add_array_coords.md)
+  :
 
   Add transformed array and pixel coordinates to a `SpatialExperiment`
 
-- [`add_overlap_info()`](add_overlap_info.md) : Add info about how spots
-  overlap among capture areas
+- [`add_overlap_info()`](https://research.libd.org/visiumStitched/reference/add_overlap_info.md)
+  : Add info about how spots overlap among capture areas
 
-- [`as.Seurat()`](as.Seurat.md) :
+- [`as.Seurat()`](https://research.libd.org/visiumStitched/reference/as.Seurat.md)
+  :
 
   Convert a `SpatialExperiment` object to a `Seurat` object
 
-- [`build_SpatialExperiment()`](build_SpatialExperiment.md) :
+- [`build_SpatialExperiment()`](https://research.libd.org/visiumStitched/reference/build_SpatialExperiment.md)
+  :
 
   Build stitched `SpatialExperiment`
 
-- [`merge_overlapping()`](merge_overlapping.md) : Merge overlapping
-  spots
+- [`merge_overlapping()`](https://research.libd.org/visiumStitched/reference/merge_overlapping.md)
+  : Merge overlapping spots
 
-- [`prep_fiji_image()`](prep_fiji.md)
-  [`prep_fiji_coords()`](prep_fiji.md) : Prepare Fiji outputs for
-  building a SpatialExperiment
+- [`prep_fiji_image()`](https://research.libd.org/visiumStitched/reference/prep_fiji.md)
+  [`prep_fiji_coords()`](https://research.libd.org/visiumStitched/reference/prep_fiji.md)
+  : Prepare Fiji outputs for building a SpatialExperiment
 
-- [`rescale_fiji_inputs()`](rescale_fiji_inputs.md) : Write same-scale
-  hires images for input to Fiji
+- [`rescale_fiji_inputs()`](https://research.libd.org/visiumStitched/reference/rescale_fiji_inputs.md)
+  : Write same-scale hires images for input to Fiji
 
 # Articles
 
 ### All vignettes
 
-- [Miscellaneous notes](misc.md):
-- [Introduction to visiumStitched](visiumStitched.md):
+- [Miscellaneous
+  notes](https://research.libd.org/visiumStitched/articles/misc.md):
+- [Introduction to
+  visiumStitched](https://research.libd.org/visiumStitched/articles/visiumStitched.md):

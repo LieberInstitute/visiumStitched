@@ -58,18 +58,17 @@ Nicholas J. Eagles
 spe_unstitched <- spatialLIBD::fetch_data(
     type = "spatialDLPFC_Visium_example_subset"
 )[seq(100), seq(100)]
-#> 2026-04-01 15:03:43.816041 loading file /github/home/.cache/R/BiocFileCache/656e2438ffe5_spatialDLPFC_spe_subset_example.rds%3Fdl%3D1
+#> ℹ 2026-12-14 04:48:33 loading file
+#>   /github/home/.cache/R/BiocFileCache/675d79dc7907_spatialDLPFC_spe_subset_example.rds%3Fdl%3D1
 
 ## Make the column names unique
 colnames(spe_unstitched) <- spatialLIBD::add_key(spe_unstitched)$key
-#> Overwriting 'spe$key'. Set 'overwrite = FALSE' if you do not want to overwrite it.
+#> ℹ Overwriting `spe$key`.
+#> ℹ Set `overwrite = FALSE` if you do not want to overwrite it.
 
 ## Convert from a SpatialExperiment to a Seurat object
 seur <- as.Seurat(spe_unstitched)
-#> Running 'as.Seurat(spe)'...
-#> Registered S3 method overwritten by 'spatstat.geom':
-#>   method      from  
-#>   plot.imlist imager
+#> ℹ Running `as.Seurat(spe)`...
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from pc. to pc_
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from tsne. to tsne_
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from umap. to umap_
@@ -78,8 +77,8 @@ seur <- as.Seurat(spe_unstitched)
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from TSNE_perplexity80_ to TSNEperplexity80_
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from UMAP to UMAP_
 #> Warning: Key ‘UMAP_’ taken, using ‘umapharmony_’ instead
-#> Adding spot coordinates and images for sample Br6432_ant...
-#> Returning converted object...
+#> ℹ Adding spot coordinates and images for sample "Br6432_ant"...
+#> ℹ Returning converted object...
 seur
 #> An object of class Seurat 
 #> 100 features across 100 samples within 1 assay 
@@ -92,12 +91,13 @@ seur
 if (!exists("spe")) {
     spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
 }
-#> 2026-04-01 15:03:49.312173 loading file /github/home/.cache/R/BiocFileCache/524411ae5eee_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
+#> ℹ 2026-12-14 04:48:38 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa5f8c06d7_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
 seur_stitched <- as.Seurat(spe[seq(100), seq(100)])
-#> Running 'as.Seurat(spe)'...
+#> ℹ Running `as.Seurat(spe)`...
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from PC to PC_
-#> Adding spot coordinates and images for sample Br2719...
-#> Returning converted object...
+#> ℹ Adding spot coordinates and images for sample "Br2719"...
+#> ℹ Returning converted object...
 
 ## Let's look at our resulting Seurat object
 seur_stitched

@@ -2,5 +2,7 @@
 
 ### All vignettes
 
-- [Miscellaneous notes](misc.md):
-- [Introduction to visiumStitched](visiumStitched.md):
+- [Miscellaneous
+  notes](https://research.libd.org/visiumStitched/articles/misc.md):
+- [Introduction to
+  visiumStitched](https://research.libd.org/visiumStitched/articles/visiumStitched.md):

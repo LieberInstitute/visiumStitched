@@ -38,7 +38,8 @@ coordinates.
 
 Mapping to the proper array coordinates is framed as the linear sum
 assignment problem, and solved using the Hungarian algorithm. This
-approach is far slower than [`.fit_to_array()`](dot-fit_to_array.md),
+approach is far slower than
+[`.fit_to_array()`](https://research.libd.org/visiumStitched/reference/dot-fit_to_array.md),
 running at O(n^3) with the number of spots, but guarantees a one-to-one
 mapping of starting to target spots, at a small cost in the Euclidean
 distance moved.

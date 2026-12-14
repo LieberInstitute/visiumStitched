@@ -7,7 +7,7 @@ outputs](https://www.10xgenomics.com/support/software/space-ranger/latest/analys
 in particular, `tissue_positions.csv`, `tissue_lowres_image.png`, and
 `scalefactors_json.json` files are created. These functions are
 necessary to run in preparation for
-[`build_SpatialExperiment()`](build_SpatialExperiment.md).
+[`build_SpatialExperiment()`](https://research.libd.org/visiumStitched/reference/build_SpatialExperiment.md).
 
 ## Usage
 
@@ -25,7 +25,7 @@ prep_fiji_coords(sample_info, out_dir)
   columns `capture_area`, `group`, `fiji_xml_path`, `fiji_image_path`,
   `spaceranger_dir`, `intra_group_scalar`, and `group_hires_scalef`. The
   last two are made by
-  [`rescale_fiji_inputs()`](rescale_fiji_inputs.md).
+  [`rescale_fiji_inputs()`](https://research.libd.org/visiumStitched/reference/rescale_fiji_inputs.md).
 
 - out_dir:
 
@@ -90,7 +90,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> 2026-04-01 15:04:50.111077 loading file /github/home/.cache/R/BiocFileCache/5244364f1fde_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-14 04:49:47 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa14fe1fbe_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -101,7 +102,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> 2026-04-01 15:04:52.178739 loading file /github/home/.cache/R/BiocFileCache/52444fc76ff3_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-14 04:49:50 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa64580925_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -166,8 +168,8 @@ plot(this_image)
 
 #    'prep_fiji_image' produced an image and scalefactors
 out_paths_image
-#> [1] "/tmp/Rtmp1ekYg3/Br2719/tissue_lowres_image.png"
-#> [2] "/tmp/Rtmp1ekYg3/Br2719/scalefactors_json.json" 
+#> [1] "/tmp/Rtmp35g0I6/Br2719/tissue_lowres_image.png"
+#> [2] "/tmp/Rtmp35g0I6/Br2719/scalefactors_json.json" 
 
 #    'prep_fiji_coords' produced a file of spatial coordinates for the
 #    stitched Br2719

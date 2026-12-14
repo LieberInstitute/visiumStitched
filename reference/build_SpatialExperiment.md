@@ -33,15 +33,16 @@ build_SpatialExperiment(
   columns `capture_area`, `group`, `fiji_xml_path`, `fiji_image_path`,
   `spaceranger_dir`, `intra_group_scalar`, and `group_hires_scalef`. The
   last two are made by
-  [`rescale_fiji_inputs()`](rescale_fiji_inputs.md).
+  [`rescale_fiji_inputs()`](https://research.libd.org/visiumStitched/reference/rescale_fiji_inputs.md).
 
 - coords_dir:
 
   A `character(1)` vector giving the directory containing sample
   directories each with `tissue_positions.csv`,
   `scalefactors_json.json`, and `tissue_lowres_image.png` files produced
-  from refinement with [prep_fiji_coords()](prep_fiji.md) and related
-  functions.
+  from refinement with
+  [prep_fiji_coords()](https://research.libd.org/visiumStitched/reference/prep_fiji.md)
+  and related functions.
 
 - count_type:
 
@@ -56,7 +57,7 @@ build_SpatialExperiment(
 - reference_gtf:
 
   Passed to
-  [`spatialLIBD::read10xVisiumWrapper()`](https://rdrr.io/pkg/spatialLIBD/man/read10xVisiumWrapper.html).
+  [`spatialLIBD::read10xVisiumWrapper()`](https://research.libd.org/spatialLIBD/reference/read10xVisiumWrapper.html).
   If working on the same system where SpaceRanger was run, the GTF will
   be automatically found; otherwise a `character(1)` path may be
   supplied, pointing to a GTF file of gene annotation to populate
@@ -65,7 +66,7 @@ build_SpatialExperiment(
 - gtf_cols:
 
   Passed to
-  [`spatialLIBD::read10xVisiumWrapper()`](https://rdrr.io/pkg/spatialLIBD/man/read10xVisiumWrapper.html).
+  [`spatialLIBD::read10xVisiumWrapper()`](https://research.libd.org/spatialLIBD/reference/read10xVisiumWrapper.html).
   Columns in the reference GTF to extract and populate `rowData()`.
 
 - calc_error_metrics:
@@ -118,7 +119,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> 2026-04-01 15:03:51.881521 loading file /github/home/.cache/R/BiocFileCache/5244364f1fde_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-14 04:48:43 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa14fe1fbe_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -129,7 +131,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> 2026-04-01 15:03:54.167904 loading file /github/home/.cache/R/BiocFileCache/52444fc76ff3_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-14 04:48:46 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa64580925_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -139,10 +142,10 @@ sample_info <- rescale_fiji_inputs(sample_info, out_dir = tempdir())
 ## Preparing Fiji coordinates and images for build_SpatialExperiment()
 spe_input_dir <- tempdir()
 prep_fiji_coords(sample_info, out_dir = spe_input_dir)
-#> [1] "/tmp/Rtmp1ekYg3/Br2719/tissue_positions.csv"
+#> [1] "/tmp/Rtmp35g0I6/Br2719/tissue_positions.csv"
 prep_fiji_image(sample_info, out_dir = spe_input_dir)
-#> [1] "/tmp/Rtmp1ekYg3/Br2719/tissue_lowres_image.png"
-#> [2] "/tmp/Rtmp1ekYg3/Br2719/scalefactors_json.json" 
+#> [1] "/tmp/Rtmp35g0I6/Br2719/tissue_lowres_image.png"
+#> [2] "/tmp/Rtmp35g0I6/Br2719/scalefactors_json.json" 
 
 ########################################################################
 #   Build the SpatialExperiment
@@ -169,20 +172,30 @@ spe <- build_SpatialExperiment(
     sample_info, coords_dir = spe_input_dir, reference_gtf = gtf_cache,
     algorithm = "Euclidean"
 )
-#> Building SpatialExperiment using capture area as sample ID
-#> 2026-04-01 15:04:03.363108 SpatialExperiment::read10xVisium: reading basic data from SpaceRanger
+#> ℹ Building <SpatialExperiment> using capture area as sample ID.
+#> ℹ 2026-12-14 04:48:59 SpatialExperiment::read10xVisium: reading basic data from
+#>   SpaceRanger
 #> Warning: 'SpatialExperiment::read10xVisium' is deprecated.
 #> Use 'VisiumIO::TENxVisium(List)' instead.
 #> See help("Deprecated")
-#> 2026-04-01 15:04:06.279749 read10xVisiumAnalysis: reading analysis output from SpaceRanger
-#> 2026-04-01 15:04:06.60157 add10xVisiumAnalysis: adding analysis output from SpaceRanger
-#> 2026-04-01 15:04:06.841388 rtracklayer::import: reading the reference GTF file
-#> 2026-04-01 15:04:31.7866 adding gene information to the SPE object
-#> Warning: Gene IDs did not match. This typically happens when you are not using the same GTF file as the one that was used by SpaceRanger. For example, one file uses GENCODE IDs and the other one ENSEMBL IDs. read10xVisiumWrapper() will try to convert them to ENSEMBL IDs.
-#> Warning: Dropping 2226 out of 38606 genes for which we don't have information on the reference GTF file. This typically happens when you are not using the same GTF file as the one that was used by SpaceRanger.
-#> 2026-04-01 15:04:33.262936 adding information used by spatialLIBD
-#> Overwriting imgData(spe) with merged images (one per group)
-#> Adding array coordinates and overlap info
+#> ℹ 2026-12-14 04:49:02 read10xVisiumAnalysis: reading analysis output from
+#>   SpaceRanger
+#> ℹ 2026-12-14 04:49:02 add10xVisiumAnalysis: adding analysis output from
+#>   SpaceRanger
+#> ℹ 2026-12-14 04:49:03 rtracklayer::import: reading the reference GTF file
+#> ℹ 2026-12-14 04:49:27 adding gene information to the SPE object
+#> Warning: Gene IDs did not match.
+#> ℹ This typically happens when you are not using the same GTF file as the one
+#>   that was used by SpaceRanger. For example, one file uses GENCODE IDs and the
+#>   other one ENSEMBL IDs.
+#> ℹ `read10xVisiumWrapper()` will try to convert them to ENSEMBL IDs.
+#> Warning: Dropping 2226 out of 38606 genes for which we don't have information on the
+#> reference GTF file.
+#> ℹ This typically happens when you are not using the same GTF file as the one
+#>   that was used by SpaceRanger.
+#> ℹ 2026-12-14 04:49:28 adding information used by spatialLIBD
+#> ℹ Overwriting `imgData(spe)` with merged images (one per group).
+#> ℹ Adding array coordinates and overlap info.
 
 ## Let's explore the stitched SpatialExperiment object
 spe

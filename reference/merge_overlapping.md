@@ -42,7 +42,8 @@ Nicholas J. Eagles
 if (!exists("spe")) {
     spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
 }
-#> 2026-04-01 15:04:37.644472 loading file /github/home/.cache/R/BiocFileCache/524411ae5eee_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
+#> ℹ 2026-12-14 04:49:34 loading file
+#>   /github/home/.cache/R/BiocFileCache/5bfa5f8c06d7_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
 
 #   Group colData by group and array coordinates
 grouped_coldata <- colData(spe) |>
@@ -67,8 +68,8 @@ small_spe <- spe[, c(overlapping_keys, nonoverlapping_keys)]
 
 #   Merge overlapping spots
 small_spe_merged <- merge_overlapping(small_spe)
-#> Warning: Dropping assays other than 'counts' for merging.
-#> Warning: Dropped reducedDims(spe) for merging
+#> Warning: Dropping assays other than "counts" for merging.
+#> Warning: Dropped `reducedDims(spe)` for merging.
 #> 'sample_id's are duplicated across 'SpatialExperiment' objects to cbind; appending sample indices.
 
 #   All array coordinates have just one unique spot after merging
@@ -78,6 +79,12 @@ colData(small_spe_merged) |>
     dplyr::summarize(n = dplyr::n()) |>
     dplyr::pull(n) |>
     table()
+#> `summarise()` has regrouped the output.
+#> ℹ Summaries were computed grouped by group, array_row, and array_col.
+#> ℹ Output is grouped by group and array_row.
+#> ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+#> ℹ Use `summarise(.by = c(group, array_row, array_col))` for per-operation
+#>   grouping (`?dplyr::dplyr_by`) instead.
 #> `summarise()` has regrouped the output.
 #> ℹ Summaries were computed grouped by group, array_row, and array_col.
 #> ℹ Output is grouped by group and array_row.
