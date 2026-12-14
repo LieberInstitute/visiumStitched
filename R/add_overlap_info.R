@@ -57,13 +57,13 @@ add_overlap_info <- function(spe, metric_name) {
         "array_row", "array_col", "sample_id",
         "capture_area", "key", metric_name
     )
-    if (!all(expected_cols %in% colnames(colData(spe)))) {
-        stop(
-            sprintf(
-                'Missing at least one of the following colData columns: "%s"',
-                paste(expected_cols, collapse = '", "')
-            )
-        )
+    missing_cols <- setdiff(expected_cols, colnames(colData(spe)))
+    if (length(missing_cols) > 0) {
+        cli::cli_abort(c(
+            "Missing at least one of the following {.code colData(spe)}
+            columns: {.val {expected_cols}}.",
+            "x" = "Missing column{?s}: {.val {missing_cols}}."
+        ))
     }
 
     ############################################################################

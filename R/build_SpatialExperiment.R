@@ -111,16 +111,12 @@ build_SpatialExperiment <- function(sample_info, coords_dir, count_type = c("spa
 
     #   State assumptions about columns expected to be in sample_info
     expected_cols <- c("capture_area", "group", "spaceranger_dir")
-    if (!all(expected_cols %in% colnames(sample_info))) {
-        stop(
-            sprintf(
-                'Missing at least one of the following columns in "sample_info": "%s"',
-                paste(expected_cols, collapse = '", "')
-            )
-        )
-    }
+    .check_sample_info(sample_info, expected_cols)
 
-    message("Building SpatialExperiment using capture area as sample ID")
+    cli::cli_inform(c(
+        "i" = "Building {.cls SpatialExperiment} using capture area as sample
+        ID."
+    ))
     if (missing(reference_gtf)) {
         spe <- spatialLIBD::read10xVisiumWrapper(
             samples = dirname(sample_info$spaceranger_dir),
@@ -144,7 +140,10 @@ build_SpatialExperiment <- function(sample_info, coords_dir, count_type = c("spa
         )
     }
 
-    message("Overwriting imgData(spe) with merged images (one per group)")
+    cli::cli_inform(c(
+        "i" = "Overwriting {.code imgData(spe)} with merged images (one per
+        group)."
+    ))
     all_groups <- unique(sample_info$group)
 
     img_data <- readImgData(
@@ -183,9 +182,12 @@ build_SpatialExperiment <- function(sample_info, coords_dir, count_type = c("spa
     )
 
     if (calc_error_metrics) {
-        message("Adding array coordinates with error metrics and adding overlap info")
+        cli::cli_inform(c(
+            "i" = "Adding array coordinates with error metrics and adding
+            overlap info."
+        ))
     } else {
-        message("Adding array coordinates and overlap info")
+        cli::cli_inform(c("i" = "Adding array coordinates and overlap info."))
     }
 
     spe <- add_array_coords(

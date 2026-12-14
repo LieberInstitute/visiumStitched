@@ -131,14 +131,7 @@ add_array_coords <- function(spe, sample_info, coords_dir, calc_error_metrics = 
 
     #   State assumptions about columns expected to be in sample_info
     expected_cols <- c("capture_area", "group")
-    if (!all(expected_cols %in% colnames(sample_info))) {
-        stop(
-            sprintf(
-                'Missing at least one of the following columns in "sample_info": "%s"',
-                paste(expected_cols, collapse = '", "')
-            )
-        )
-    }
+    .check_sample_info(sample_info, expected_cols)
 
     #   55-micrometer diameter for Visium spot; 100 micrometers between spots;
     #   65-micrometer spot diameter used in 'spot_diameter_fullres' calculation
@@ -204,7 +197,7 @@ add_array_coords <- function(spe, sample_info, coords_dir, calc_error_metrics = 
     #   Line up and potentially subset refined coords to those in 'spe'
     match_index <- match(spe$key, coords$key)
     if (any(is.na(match_index))) {
-        stop("Unrecognized key(s) in refined coords.")
+        cli::cli_abort("Unrecognized key(s) in refined coords.")
     }
     coords <- coords[match(spe$key, coords$key), ] |>
         select(-c(key, in_tissue))

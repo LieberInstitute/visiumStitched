@@ -75,17 +75,13 @@ rescale_fiji_inputs <- function(sample_info, out_dir) {
 
     #   State assumptions about columns expected to be in sample_info
     expected_cols <- c("capture_area", "group", "spaceranger_dir")
-    if (!all(expected_cols %in% colnames(sample_info))) {
-        stop(
-            sprintf(
-                'Missing at least one of the following columns in "sample_info": "%s"',
-                paste(expected_cols, collapse = '", "')
-            )
-        )
-    }
+    .check_sample_info(sample_info, expected_cols)
 
     if (!dir.exists(out_dir)) {
-        stop("'out_dir' does not exist; please create it.")
+        cli::cli_abort(c(
+            "{.arg out_dir} does not exist; please create it.",
+            "x" = "Directory not found: {.path {out_dir}}."
+        ))
     }
 
     #   Read in high-res scalefactors and spot diameters for all samples

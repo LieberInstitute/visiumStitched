@@ -104,21 +104,23 @@ prep_fiji_image <- function(sample_info, out_dir, lowres_max_size = 1200) {
         "capture_area", "group", "fiji_image_path", "intra_group_scalar",
         "group_hires_scalef", "spaceranger_dir"
     )
-    if (!all(expected_cols %in% colnames(sample_info))) {
-        stop(
-            sprintf(
-                'Missing at least one of the following columns in "sample_info": "%s"',
-                paste(expected_cols, collapse = '", "')
-            )
-        )
-    }
+    .check_sample_info(sample_info, expected_cols)
 
     if (!all(file.exists(sample_info$fiji_image_path))) {
-        stop("All files in 'sample_info$fiji_image_path' must exist.")
+        missing_files <- sample_info$fiji_image_path[
+            !file.exists(sample_info$fiji_image_path)
+        ]
+        cli::cli_abort(c(
+            "All files in {.code sample_info$fiji_image_path} must exist.",
+            "x" = "Missing file{?s}: {.file {missing_files}}."
+        ))
     }
 
     if (!dir.exists(out_dir)) {
-        stop("'out_dir' does not exist; please create it.")
+        cli::cli_abort(c(
+            "{.arg out_dir} does not exist; please create it.",
+            "x" = "Directory not found: {.path {out_dir}}."
+        ))
     }
 
     out_paths <- list()
@@ -127,7 +129,12 @@ prep_fiji_image <- function(sample_info, out_dir, lowres_max_size = 1200) {
             dplyr::filter(group == this_group)
 
         if (length(unique(this_sample_info$fiji_image_path)) > 1) {
-            stop("Expected one unique path for 'fiji_image_path' per group in 'sample_info'.")
+            cli::cli_abort(c(
+                "Expected one unique path for {.val fiji_image_path} per
+                group in {.arg sample_info}.",
+                "x" = "Group {.val {this_group}} has
+                {length(unique(this_sample_info$fiji_image_path))} paths."
+            ))
         }
 
         this_image <- imager::load.image(this_sample_info$fiji_image_path[1])
@@ -199,21 +206,23 @@ prep_fiji_coords <- function(sample_info, out_dir) {
         "capture_area", "group", "fiji_xml_path", "intra_group_scalar",
         "group_hires_scalef"
     )
-    if (!all(expected_cols %in% colnames(sample_info))) {
-        stop(
-            sprintf(
-                'Missing at least one of the following columns in "sample_info": "%s"',
-                paste(expected_cols, collapse = '", "')
-            )
-        )
-    }
+    .check_sample_info(sample_info, expected_cols)
 
     if (!all(file.exists(sample_info$fiji_xml_path))) {
-        stop("All files in 'sample_info$fiji_xml_path' must exist.")
+        missing_files <- sample_info$fiji_xml_path[
+            !file.exists(sample_info$fiji_xml_path)
+        ]
+        cli::cli_abort(c(
+            "All files in {.code sample_info$fiji_xml_path} must exist.",
+            "x" = "Missing file{?s}: {.file {missing_files}}."
+        ))
     }
 
     if (!dir.exists(out_dir)) {
-        stop("'out_dir' does not exist; please create it.")
+        cli::cli_abort(c(
+            "{.arg out_dir} does not exist; please create it.",
+            "x" = "Directory not found: {.path {out_dir}}."
+        ))
     }
 
     out_paths <- list()
@@ -222,7 +231,12 @@ prep_fiji_coords <- function(sample_info, out_dir) {
             dplyr::filter(group == this_group)
 
         if (length(unique(this_sample_info$fiji_xml_path)) > 1) {
-            stop("Expected one unique path for 'fiji_xml_path' per group in 'sample_info'.")
+            cli::cli_abort(c(
+                "Expected one unique path for {.val fiji_xml_path} per
+                group in {.arg sample_info}.",
+                "x" = "Group {.val {this_group}} has
+                {length(unique(this_sample_info$fiji_xml_path))} paths."
+            ))
         }
 
         #   Find all XML elements containing input image paths and
@@ -240,7 +254,11 @@ prep_fiji_coords <- function(sample_info, out_dir) {
             this_sample_info$capture_area, function(x) grep(x, input_paths), integer(1)
         )
         if (length(input_paths) != nrow(this_sample_info) || any(is.na(input_indices))) {
-            stop("Expected each capture area to be present exactly once in the input filenames to Fiji for each group.")
+            cli::cli_abort(c(
+                "Expected each capture area to be present exactly once in the
+                input filenames to Fiji for each group.",
+                "x" = "This is not the case for group {.val {this_group}}."
+            ))
         }
 
         coords_list <- list()

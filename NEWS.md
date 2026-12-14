@@ -1,3 +1,39 @@
+# visiumStitched 1.6.1
+
+* This release version now has the same code as the development version
+1.7.3, with the changes listed below for versions 1.7.1 to 1.7.3.
+
+# visiumStitched 1.7.3
+
+BUG FIXES
+
+* Fixed the `R CMD check` NOTE about "no visible binding for global variable"
+in the internal functions `.fit_to_array_lsap()` and `.map_lsap()`, which use
+column names such as `key` and `pxl_row_in_fullres` with `dplyr`.
+
+# visiumStitched 1.7.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `visiumStitched` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. Errors about missing
+columns or files now list which ones are missing.
+
+# visiumStitched 1.7.1
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `visiumStitched`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has two R-universe badges: one for the Bioconductor R-universe checks at
+<https://bioc.r-universe.dev/visiumStitched> and one for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and `_pkgdown.yml` now include the URL of
+the documentation website, as `pkgdown::check_pkgdown()` requires.
+
 # visiumStitched 1.1.1
 
 NEW FEATURES

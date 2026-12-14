@@ -24,7 +24,7 @@
         dplyr::summarize(tmp_array = all(array_col %% 2 == 0)) |>
         dplyr::pull(tmp_array)
     if (!all_even_cols) {
-        stop("Internal bug: failed to produce an array with even-indexed columns for all even rows!")
+        cli::cli_abort("Internal bug: failed to produce an array with even-indexed columns for all even rows!")
     }
 
     #   Odd array rows can only use odd column indices
@@ -33,13 +33,13 @@
         dplyr::summarize(tmp_array = all(array_col %% 2 == 1)) |>
         dplyr::pull(tmp_array)
     if (!all_odd_rows) {
-        stop("Internal bug: failed to produce an array with odd-indexed columns for all odd rows!")
+        cli::cli_abort("Internal bug: failed to produce an array with odd-indexed columns for all odd rows!")
     }
 
     #   Check lower bound of array row and col (note we're allowing arbitrary
     #   maximum values rather than the convention of 78 rows and 128 columns)
     if (!(min(coords$array_row) %in% c(0, 1)) || !(min(coords$array_col) %in% c(0, 1))) {
-        stop("Internal bug: failed to produce an array starting at index 0 or 1!")
+        cli::cli_abort("Internal bug: failed to produce an array starting at index 0 or 1!")
     }
 
     return(invisible(NULL))
@@ -196,10 +196,11 @@
 #' @keywords internal
 .map_lsap <- function(source_coords, target_coords) {
     ## For R CMD check
-    array_row <- array_col <- NULL
+    array_row <- array_col <- pxl_col_in_fullres <- pxl_row_in_fullres <-
+        pxl_col_in_fullres_rounded <- pxl_row_in_fullres_rounded <- NULL
 
     if (nrow(source_coords) > nrow(target_coords)) {
-        stop("Internal bug: cannot fit to a smaller array!")
+        cli::cli_abort("Internal bug: cannot fit to a smaller array!")
     }
 
     x <- as.matrix(
@@ -269,6 +270,9 @@
 #' @author Nicholas J. Eagles
 #' @keywords internal
 .fit_to_array_lsap <- function(coords, inter_spot_dist_px) {
+    ## For R CMD check
+    key <- capture_area <- pxl_row_in_fullres <- pxl_col_in_fullres <- NULL
+
     #   Build a new Visium-like array encompassing all capture areas
     target_coords <- .construct_array(coords, inter_spot_dist_px)
 

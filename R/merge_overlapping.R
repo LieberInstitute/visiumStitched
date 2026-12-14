@@ -80,15 +80,17 @@ merge_overlapping <- function(spe) {
 
     #   Check assays and halt or warn
     if (!("counts" %in% names(assays(spe)))) {
-        stop("'counts' assay missing; unable to merge overlapping spots.")
+        cli::cli_abort(
+            "{.val counts} assay missing; unable to merge overlapping spots."
+        )
     }
     if (length(assays(spe)) > 1) {
-        warning("Dropping assays other than 'counts' for merging.")
+        cli::cli_warn("Dropping assays other than {.val counts} for merging.")
     }
     assays(spe) <- list(counts = assays(spe)$counts)
 
     if (length(reducedDims(spe)) > 0) {
-        warning("Dropped reducedDims(spe) for merging")
+        cli::cli_warn("Dropped {.code reducedDims(spe)} for merging.")
     }
     reducedDims(spe) <- list()
 

@@ -13,12 +13,14 @@ pulls](https://img.shields.io/github/issues-pr/LieberInstitute/visiumStitched)](
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![check-bioc](https://github.com/LieberInstitute/visiumStitched/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/visiumStitched/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/LieberInstitute/visiumStitched/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/visiumStitched/actions/workflows/r-universe.yml)
 [![Codecov test
 coverage](https://codecov.io/gh/LieberInstitute/visiumStitched/branch/devel/graph/badge.svg)](https://app.codecov.io/gh/LieberInstitute/visiumStitched?branch=devel)
 [![Bioc release
 status](http://www.bioconductor.org/shields/build/release/bioc/visiumStitched.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/visiumStitched)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/visiumStitched.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/visiumStitched)
+[![R-universe checks](https://bioc.r-universe.dev/visiumStitched/badges/checks)](https://bioc.r-universe.dev/visiumStitched)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/visiumStitched.svg)](http://bioconductor.org/packages/stats/bioc/visiumStitched/)
 [![Bioc

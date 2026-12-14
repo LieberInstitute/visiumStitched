@@ -69,11 +69,9 @@ as.Seurat <- function(
     required_col_names <- c("tissue", "row", "col", "imagerow", "imagecol")
     if (!all(required_col_names %in% names(spatial_cols))) {
         missing_col_names <- required_col_names[!(required_col_names %in% names(spatial_cols))]
-        stop(
-            sprintf(
-                "Expected the following named elements spatial_cols: '%s'",
-                paste(missing_col_names, collapse = "', '")
-            )
+        cli::cli_abort(
+            "Expected the following named elements in {.arg spatial_cols}:
+            {.val {missing_col_names}}."
         )
     }
 
@@ -81,35 +79,33 @@ as.Seurat <- function(
     col_info <- cbind(colData(spe), SpatialExperiment::spatialCoords(spe))
     if (!all(required_cols %in% colnames(col_info))) {
         missing_cols <- required_cols[!(required_cols %in% colnames(col_info))]
-        stop(
-            sprintf(
-                "Expected the following columns in colData(spe) or spatialCoords(spe): '%s'",
-                paste(missing_cols, collapse = "', '")
-            )
+        cli::cli_abort(
+            "Expected the following columns in {.code colData(spe)} or
+            {.code spatialCoords(spe)}: {.val {missing_cols}}."
         )
     }
 
     #   Uniqueness of spot names
     if (any(duplicated(colnames(spe)))) {
-        stop("Seurat requires colnames(spe) to be unique")
+        cli::cli_abort("{.pkg Seurat} requires {.code colnames(spe)} to be unique.")
     }
 
     #   Low-res images must exist for each sample ID
     if (sum(imgData(spe)$image_id == "lowres") < length(unique(spe$sample_id))) {
-        stop("Each sample ID must have a low-resolution image for conversion")
+        cli::cli_abort(
+            "Each sample ID must have a low-resolution image for conversion."
+        )
     }
 
-    if (verbose) message("Running 'as.Seurat(spe)'...")
+    if (verbose) cli::cli_inform(c("i" = "Running {.code as.Seurat(spe)}..."))
     seur <- Seurat::as.Seurat(spe)
 
     for (sample_id in unique(spe$sample_id)) {
         if (verbose) {
-            message(
-                sprintf(
-                    "Adding spot coordinates and images for sample %s...",
-                    sample_id
-                )
-            )
+            cli::cli_inform(c(
+                "i" = "Adding spot coordinates and images for sample
+                {.val {sample_id}}..."
+            ))
         }
         spe_small <- spe[, spe$sample_id == sample_id]
 
@@ -139,6 +135,6 @@ as.Seurat <- function(
         )
     }
 
-    if (verbose) message("Returning converted object...")
+    if (verbose) cli::cli_inform(c("i" = "Returning converted object..."))
     return(seur)
 }

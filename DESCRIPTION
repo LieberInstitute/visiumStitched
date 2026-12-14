@@ -1,8 +1,8 @@
 Package: visiumStitched
 Title: Enable downstream analysis of Visium capture areas stitched together with
     Fiji
-Version: 1.6.0
-Date: 2025-10-22
+Version: 1.6.1
+Date: 2026-12-13
 Authors@R: 
     c(
     person("Nicholas J.", "Eagles", email = "nickeagles77@gmail.com",
@@ -45,6 +45,7 @@ VignetteBuilder: knitr
 Imports:
     BiocBaseUtils,
     BiocGenerics,
+    cli (>= 3.6.0),
     clue,
     dplyr,
     DropletUtils,
@@ -55,6 +56,7 @@ Imports:
     pkgcond,
     readr,
     rjson,
+    rlang (>= 1.0.0),
     S4Vectors,
     SingleCellExperiment,
     spatialLIBD (>= 1.17.8),
@@ -65,5 +67,6 @@ Imports:
     xml2
 biocViews: Software, Spatial, Transcriptomics, Transcription, GeneExpression,
     Visualization, DataImport
-URL: https://github.com/LieberInstitute/visiumStitched
+URL: https://github.com/LieberInstitute/visiumStitched,
+    https://research.libd.org/visiumStitched/
 BugReports: https://support.bioconductor.org/tag/visiumStitched
