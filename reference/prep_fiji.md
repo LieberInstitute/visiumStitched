@@ -90,8 +90,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> ℹ 2026-12-14 04:49:47 loading file
-#>   /github/home/.cache/R/BiocFileCache/5bfa14fe1fbe_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-15 15:27:27 loading file
+#>   /github/home/.cache/R/BiocFileCache/4374ef38b36_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -102,8 +102,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> ℹ 2026-12-14 04:49:50 loading file
-#>   /github/home/.cache/R/BiocFileCache/5bfa64580925_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-15 15:27:29 loading file
+#>   /github/home/.cache/R/BiocFileCache/43749d0fb85_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -168,8 +168,8 @@ plot(this_image)
 
 #    'prep_fiji_image' produced an image and scalefactors
 out_paths_image
-#> [1] "/tmp/Rtmp35g0I6/Br2719/tissue_lowres_image.png"
-#> [2] "/tmp/Rtmp35g0I6/Br2719/scalefactors_json.json" 
+#> [1] "/tmp/Rtmp0m9c1i/Br2719/tissue_lowres_image.png"
+#> [2] "/tmp/Rtmp0m9c1i/Br2719/scalefactors_json.json" 
 
 #    'prep_fiji_coords' produced a file of spatial coordinates for the
 #    stitched Br2719

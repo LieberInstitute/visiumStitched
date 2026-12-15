@@ -119,8 +119,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> ℹ 2026-12-14 04:48:43 loading file
-#>   /github/home/.cache/R/BiocFileCache/5bfa14fe1fbe_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-15 15:26:21 loading file
+#>   /github/home/.cache/R/BiocFileCache/4374ef38b36_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -131,8 +131,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> ℹ 2026-12-14 04:48:46 loading file
-#>   /github/home/.cache/R/BiocFileCache/5bfa64580925_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-15 15:26:23 loading file
+#>   /github/home/.cache/R/BiocFileCache/43749d0fb85_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -142,10 +142,10 @@ sample_info <- rescale_fiji_inputs(sample_info, out_dir = tempdir())
 ## Preparing Fiji coordinates and images for build_SpatialExperiment()
 spe_input_dir <- tempdir()
 prep_fiji_coords(sample_info, out_dir = spe_input_dir)
-#> [1] "/tmp/Rtmp35g0I6/Br2719/tissue_positions.csv"
+#> [1] "/tmp/Rtmp0m9c1i/Br2719/tissue_positions.csv"
 prep_fiji_image(sample_info, out_dir = spe_input_dir)
-#> [1] "/tmp/Rtmp35g0I6/Br2719/tissue_lowres_image.png"
-#> [2] "/tmp/Rtmp35g0I6/Br2719/scalefactors_json.json" 
+#> [1] "/tmp/Rtmp0m9c1i/Br2719/tissue_lowres_image.png"
+#> [2] "/tmp/Rtmp0m9c1i/Br2719/scalefactors_json.json" 
 
 ########################################################################
 #   Build the SpatialExperiment
@@ -173,17 +173,17 @@ spe <- build_SpatialExperiment(
     algorithm = "Euclidean"
 )
 #> ℹ Building <SpatialExperiment> using capture area as sample ID.
-#> ℹ 2026-12-14 04:48:59 SpatialExperiment::read10xVisium: reading basic data from
+#> ℹ 2026-12-15 15:26:37 SpatialExperiment::read10xVisium: reading basic data from
 #>   SpaceRanger
 #> Warning: 'SpatialExperiment::read10xVisium' is deprecated.
 #> Use 'VisiumIO::TENxVisium(List)' instead.
 #> See help("Deprecated")
-#> ℹ 2026-12-14 04:49:02 read10xVisiumAnalysis: reading analysis output from
+#> ℹ 2026-12-15 15:26:40 read10xVisiumAnalysis: reading analysis output from
 #>   SpaceRanger
-#> ℹ 2026-12-14 04:49:02 add10xVisiumAnalysis: adding analysis output from
+#> ℹ 2026-12-15 15:26:41 add10xVisiumAnalysis: adding analysis output from
 #>   SpaceRanger
-#> ℹ 2026-12-14 04:49:03 rtracklayer::import: reading the reference GTF file
-#> ℹ 2026-12-14 04:49:27 adding gene information to the SPE object
+#> ℹ 2026-12-15 15:26:41 rtracklayer::import: reading the reference GTF file
+#> ℹ 2026-12-15 15:27:07 adding gene information to the SPE object
 #> Warning: Gene IDs did not match.
 #> ℹ This typically happens when you are not using the same GTF file as the one
 #>   that was used by SpaceRanger. For example, one file uses GENCODE IDs and the
@@ -193,7 +193,7 @@ spe <- build_SpatialExperiment(
 #> reference GTF file.
 #> ℹ This typically happens when you are not using the same GTF file as the one
 #>   that was used by SpaceRanger.
-#> ℹ 2026-12-14 04:49:28 adding information used by spatialLIBD
+#> ℹ 2026-12-15 15:27:08 adding information used by spatialLIBD
 #> ℹ Overwriting `imgData(spe)` with merged images (one per group).
 #> ℹ Adding array coordinates and overlap info.
 
