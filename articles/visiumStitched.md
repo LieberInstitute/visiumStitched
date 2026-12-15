@@ -92,8 +92,8 @@ can be retrieved with
 `temp`` ``<-`` `[`unzip`](https://rdrr.io/r/utils/unzip.html)`(``spatialLIBD``::`[`fetch_data`](https://research.libd.org/spatialLIBD/reference/fetch_data.html)`(``"visiumStitched_brain_spaceranger"``)``,`\
 `    exdir ``=`` ``sr_dir`\
 `)`\
-`#> ``ℹ`` 2026-12-15 15:28:40 loading file`\
-`#>   ``/github/home/.cache/R/BiocFileCache/4374ef38b36_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1`\
+`#> ``ℹ`` 2026-12-15 19:18:25 loading file`\
+`#>   ``/github/home/.cache/R/BiocFileCache/4112b39312_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1`\
 `sample_info``$``spaceranger_dir`` ``<-`` `[`file.path`](https://rdrr.io/r/base/file.path.html)`(`\
 `    ``sr_dir``, ``sample_info``$``capture_area``, ``"outs"``, ``"spatial"`\
 `)`\
@@ -101,9 +101,9 @@ can be retrieved with
 `## Sample_info with paths to SpaceRanger output directories`\
 `sample_info`\
 `#>    group  capture_area                            spaceranger_dir`\
-`#> 1 Br2719 V13B23-283_A1 /tmp/RtmpYM7Hgd/V13B23-283_A1/outs/spatial`\
-`#> 2 Br2719 V13B23-283_C1 /tmp/RtmpYM7Hgd/V13B23-283_C1/outs/spatial`\
-`#> 3 Br2719 V13B23-283_D1 /tmp/RtmpYM7Hgd/V13B23-283_D1/outs/spatial`
+`#> 1 Br2719 V13B23-283_A1 /tmp/RtmpS8IHy1/V13B23-283_A1/outs/spatial`\
+`#> 2 Br2719 V13B23-283_C1 /tmp/RtmpS8IHy1/V13B23-283_C1/outs/spatial`\
+`#> 3 Br2719 V13B23-283_D1 /tmp/RtmpS8IHy1/V13B23-283_D1/outs/spatial`
 
 ## Preparing Inputs to Fiji
 
@@ -136,9 +136,9 @@ rescaled images for later input to Fiji.
 `#> ``# A tibble: 3 × 5`\
 `#>   group  capture_area  spaceranger_dir     intra_group_scalar group_hires_scalef`\
 `#>   ``<chr>``  ``<chr>``         ``<chr>``                            ``<dbl>``              ``<dbl>`\
-`#> ``1`` Br2719 V13B23-283_A1 /tmp/RtmpYM7Hgd/V1…               1.00             0.082``5`\
-`#> ``2`` Br2719 V13B23-283_C1 /tmp/RtmpYM7Hgd/V1…               1.00             0.082``5`\
-`#> ``3`` Br2719 V13B23-283_D1 /tmp/RtmpYM7Hgd/V1…               1                0.082``5`
+`#> ``1`` Br2719 V13B23-283_A1 /tmp/RtmpS8IHy1/V1…               1.00             0.082``5`\
+`#> ``2`` Br2719 V13B23-283_C1 /tmp/RtmpS8IHy1/V1…               1.00             0.082``5`\
+`#> ``3`` Br2719 V13B23-283_D1 /tmp/RtmpS8IHy1/V1…               1                0.082``5`
 
 ## Building a `SpatialExperiment`
 
@@ -170,8 +170,8 @@ respectively.
 \
 `fiji_dir`` ``<-`` `[`tempdir`](https://rdrr.io/r/base/tempfile.html)`(``)`\
 `temp`` ``<-`` `[`unzip`](https://rdrr.io/r/utils/unzip.html)`(`[`fetch_data`](https://research.libd.org/spatialLIBD/reference/fetch_data.html)`(``"visiumStitched_brain_Fiji_out"``)``, exdir ``=`` ``fiji_dir``)`\
-`#> ``ℹ`` 2026-12-15 15:28:59 loading file`\
-`#>   ``/github/home/.cache/R/BiocFileCache/43749d0fb85_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1`\
+`#> ``ℹ`` 2026-12-15 19:18:44 loading file`\
+`#>   ``/github/home/.cache/R/BiocFileCache/41174bf4f81_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1`\
 `sample_info``$``fiji_xml_path`` ``<-`` ``temp``[`[`grep`](https://rdrr.io/r/base/grep.html)`(``"xml$"``, ``temp``)``]`\
 `sample_info``$``fiji_image_path`` ``<-`` ``temp``[`[`grep`](https://rdrr.io/r/base/grep.html)`(``"png$"``, ``temp``)``]`
 
@@ -184,9 +184,9 @@ for any `visiumStitched` function.
 `#> ``# A tibble: 3 × 7`\
 `#>   group  capture_area  spaceranger_dir     intra_group_scalar group_hires_scalef`\
 `#>   ``<chr>``  ``<chr>``         ``<chr>``                            ``<dbl>``              ``<dbl>`\
-`#> ``1`` Br2719 V13B23-283_A1 /tmp/RtmpYM7Hgd/V1…               1.00             0.082``5`\
-`#> ``2`` Br2719 V13B23-283_C1 /tmp/RtmpYM7Hgd/V1…               1.00             0.082``5`\
-`#> ``3`` Br2719 V13B23-283_D1 /tmp/RtmpYM7Hgd/V1…               1                0.082``5`\
+`#> ``1`` Br2719 V13B23-283_A1 /tmp/RtmpS8IHy1/V1…               1.00             0.082``5`\
+`#> ``2`` Br2719 V13B23-283_C1 /tmp/RtmpS8IHy1/V1…               1.00             0.082``5`\
+`#> ``3`` Br2719 V13B23-283_D1 /tmp/RtmpS8IHy1/V1…               1                0.082``5`\
 `#> ``# ℹ 2 more variables: fiji_xml_path <chr>, fiji_image_path <chr>`
 
 Before building the `SpatialExperiment`, the idea is to create a
@@ -213,10 +213,10 @@ be similarly scaled and occupy similar memory footprints.
 `## the standard directory structure from SpaceRanger (10x Genomics)`\
 `spe_input_dir`` ``<-`` `[`tempdir`](https://rdrr.io/r/base/tempfile.html)`(``)`\
 [`prep_fiji_coords`](https://research.libd.org/visiumStitched/reference/prep_fiji.md)`(``sample_info``, out_dir ``=`` ``spe_input_dir``)`\
-`#> [1] "/tmp/RtmpYM7Hgd/Br2719/tissue_positions.csv"`\
+`#> [1] "/tmp/RtmpS8IHy1/Br2719/tissue_positions.csv"`\
 [`prep_fiji_image`](https://research.libd.org/visiumStitched/reference/prep_fiji.md)`(``sample_info``, out_dir ``=`` ``spe_input_dir``)`\
-`#> [1] "/tmp/RtmpYM7Hgd/Br2719/tissue_lowres_image.png"`\
-`#> [2] "/tmp/RtmpYM7Hgd/Br2719/scalefactors_json.json"`
+`#> [1] "/tmp/RtmpS8IHy1/Br2719/tissue_lowres_image.png"`\
+`#> [2] "/tmp/RtmpS8IHy1/Br2719/scalefactors_json.json"`
 
 ### Constructing the Object
 
@@ -266,17 +266,17 @@ Coordinates](#defining-array-coordinates) section.
 `    calc_error_metrics ``=`` ``TRUE``, algorithm ``=`` ``"Euclidean"`\
 `)`\
 `#> ``ℹ`` Building ``<SpatialExperiment>`` using capture area as sample ID.`\
-`#> ``ℹ`` 2026-12-15 15:29:05 SpatialExperiment::read10xVisium: reading basic data from`\
+`#> ``ℹ`` 2026-12-15 19:18:49 SpatialExperiment::read10xVisium: reading basic data from`\
 `#>   SpaceRanger`\
 `#> Warning in SpatialExperiment::read10xVisium(samples = samples, sample_id = sample_id, : 'SpatialExperiment::read10xVisium' is deprecated.`\
 `#> Use 'VisiumIO::TENxVisium(List)' instead.`\
 `#> See help("Deprecated")`\
-`#> ``ℹ`` 2026-12-15 15:29:09 read10xVisiumAnalysis: reading analysis output from`\
+`#> ``ℹ`` 2026-12-15 19:18:53 read10xVisiumAnalysis: reading analysis output from`\
 `#>   SpaceRanger`\
-`#> ``ℹ`` 2026-12-15 15:29:09 add10xVisiumAnalysis: adding analysis output from`\
+`#> ``ℹ`` 2026-12-15 19:18:53 add10xVisiumAnalysis: adding analysis output from`\
 `#>   SpaceRanger`\
-`#> ``ℹ`` 2026-12-15 15:29:10 rtracklayer::import: reading the reference GTF file`\
-`#> ``ℹ`` 2026-12-15 15:29:38 adding gene information to the SPE object`\
+`#> ``ℹ`` 2026-12-15 19:18:53 rtracklayer::import: reading the reference GTF file`\
+`#> ``ℹ`` 2026-12-15 19:19:21 adding gene information to the SPE object`\
 `#> Warning: Gene IDs did not match.`\
 `#> ``ℹ`` This typically happens when you are not using the same GTF file as the one`\
 `#>   that was used by SpaceRanger. For example, one file uses GENCODE IDs and the`\
@@ -286,7 +286,7 @@ Coordinates](#defining-array-coordinates) section.
 `#> reference GTF file.`\
 `#> ``ℹ`` This typically happens when you are not using the same GTF file as the one`\
 `#>   that was used by SpaceRanger.`\
-`#> ``ℹ`` 2026-12-15 15:29:39 adding information used by spatialLIBD`\
+`#> ``ℹ`` 2026-12-15 19:19:21 adding information used by spatialLIBD`\
 `#> ``ℹ```  Overwriting `imgData(spe)` with merged images (one per group). ``\
 `#> ``ℹ`` Adding array coordinates with error metrics and adding overlap info.`\
 \
@@ -521,8 +521,8 @@ let’s examine `k = 2`:
 \
 `## Grab SpatialExperiment with normalized counts`\
 `spe_norm`` ``<-`` `[`fetch_data`](https://research.libd.org/spatialLIBD/reference/fetch_data.html)`(``type ``=`` ``"visiumStitched_brain_spe"``)`\
-`#> ``ℹ`` 2026-12-15 15:30:54 loading file`\
-`#>   ``/github/home/.cache/R/BiocFileCache/4372095073a_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1`\
+`#> ``ℹ`` 2026-12-15 19:20:36 loading file`\
+`#>   ``/github/home/.cache/R/BiocFileCache/4113f87a86_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1`\
 `assayNames``(``spe_norm``)`\
 `#> [1] "counts"    "logcounts"`\
 \
@@ -831,7 +831,7 @@ Code for creating the vignette
     #>  SparseArray            1.14.0     2026-12-08 [1] Bioconductor 3.24 (R 4.6.2)
     #>  sparseMatrixStats      1.26.0     2026-11-23 [1] Bioconductor 3.24 (R 4.6.2)
     #>  SpatialExperiment    * 1.24.0     2026-11-23 [1] Bioconductor 3.24 (R 4.6.2)
-    #>  spatialLIBD          * 1.27.5     2026-12-15 [1] Github (LieberInstitute/spatialLIBD@f6a5599)
+    #>  spatialLIBD          * 1.27.5     2026-12-15 [1] Github (LieberInstitute/spatialLIBD@0799f0d)
     #>  statmod                1.5.2      2026-05-17 [1] RSPM (R 4.6.0)
     #>  stringi                1.8.9      2026-08-04 [2] RSPM (R 4.6.0)
     #>  stringr                1.6.0      2025-11-04 [1] RSPM (R 4.6.0)

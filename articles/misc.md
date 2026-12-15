@@ -17,8 +17,8 @@ matter marker genes.
 \
 `## Grab SpatialExperiment with normalized counts`\
 `spe`` ``<-`` `[`fetch_data`](https://research.libd.org/spatialLIBD/reference/fetch_data.html)`(``type ``=`` ``"visiumStitched_brain_spe"``)`\
-`#> ``ℹ`` 2026-12-15 15:28:07 loading file`\
-`#>   ``/github/home/.cache/R/BiocFileCache/4372095073a_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1`\
+`#> ``ℹ`` 2026-12-15 19:17:53 loading file`\
+`#>   ``/github/home/.cache/R/BiocFileCache/4113f87a86_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1`\
 \
 `## Check that spe does contain the "logcounts" assay`\
 `assayNames``(``spe``)`\

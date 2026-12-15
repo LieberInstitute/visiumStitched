@@ -42,8 +42,8 @@ Nicholas J. Eagles
 if (!exists("spe")) {
     spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
 }
-#> ℹ 2026-12-15 15:27:14 loading file
-#>   /github/home/.cache/R/BiocFileCache/4372095073a_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
+#> ℹ 2026-12-15 19:17:00 loading file
+#>   /github/home/.cache/R/BiocFileCache/4113f87a86_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
 
 #   Group colData by group and array coordinates
 grouped_coldata <- colData(spe) |>

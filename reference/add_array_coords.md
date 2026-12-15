@@ -101,8 +101,8 @@ Nicholas J. Eagles
 if (!exists("spe")) {
     spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
 }
-#> ℹ 2026-12-15 15:25:40 loading file
-#>   /github/home/.cache/R/BiocFileCache/4372095073a_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
+#> ℹ 2026-12-15 19:15:28 loading file
+#>   /github/home/.cache/R/BiocFileCache/4113f87a86_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
 
 ########################################################################
 #   Prepare sample_info
@@ -118,8 +118,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> ℹ 2026-12-15 15:25:45 loading file
-#>   /github/home/.cache/R/BiocFileCache/4374ef38b36_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-15 19:15:34 loading file
+#>   /github/home/.cache/R/BiocFileCache/4112b39312_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -130,8 +130,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> ℹ 2026-12-15 15:25:47 loading file
-#>   /github/home/.cache/R/BiocFileCache/43749d0fb85_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-15 19:15:36 loading file
+#>   /github/home/.cache/R/BiocFileCache/41174bf4f81_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -141,10 +141,10 @@ sample_info <- rescale_fiji_inputs(sample_info, out_dir = tempdir())
 ## Preparing Fiji coordinates and images for build_SpatialExperiment()
 spe_input_dir <- tempdir()
 prep_fiji_coords(sample_info, out_dir = spe_input_dir)
-#> [1] "/tmp/Rtmp0m9c1i/Br2719/tissue_positions.csv"
+#> [1] "/tmp/RtmplnKFsK/Br2719/tissue_positions.csv"
 prep_fiji_image(sample_info, out_dir = spe_input_dir)
-#> [1] "/tmp/Rtmp0m9c1i/Br2719/tissue_lowres_image.png"
-#> [2] "/tmp/Rtmp0m9c1i/Br2719/scalefactors_json.json" 
+#> [1] "/tmp/RtmplnKFsK/Br2719/tissue_lowres_image.png"
+#> [2] "/tmp/RtmplnKFsK/Br2719/scalefactors_json.json" 
 
 ########################################################################
 #   Add array coordinates

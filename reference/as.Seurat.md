@@ -58,8 +58,8 @@ Nicholas J. Eagles
 spe_unstitched <- spatialLIBD::fetch_data(
     type = "spatialDLPFC_Visium_example_subset"
 )[seq(100), seq(100)]
-#> ℹ 2026-12-15 15:26:11 loading file
-#>   /github/home/.cache/R/BiocFileCache/ed943502422_spatialDLPFC_spe_subset_example.rds%3Fdl%3D1
+#> ℹ 2026-12-15 19:15:59 loading file
+#>   /github/home/.cache/R/BiocFileCache/eb566d78c47_spatialDLPFC_spe_subset_example.rds%3Fdl%3D1
 
 ## Make the column names unique
 colnames(spe_unstitched) <- spatialLIBD::add_key(spe_unstitched)$key
@@ -91,8 +91,8 @@ seur
 if (!exists("spe")) {
     spe <- spatialLIBD::fetch_data(type = "visiumStitched_brain_spe")
 }
-#> ℹ 2026-12-15 15:26:17 loading file
-#>   /github/home/.cache/R/BiocFileCache/4372095073a_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
+#> ℹ 2026-12-15 19:16:05 loading file
+#>   /github/home/.cache/R/BiocFileCache/4113f87a86_visiumStitched_brain_spe.rds%3Frlkey%3Dnq6a82u23xuu9hohr86oodwdi%26dl%3D1
 seur_stitched <- as.Seurat(spe[seq(100), seq(100)])
 #> ℹ Running `as.Seurat(spe)`...
 #> Warning: Keys should be one or more alphanumeric characters followed by an underscore, setting key from PC to PC_

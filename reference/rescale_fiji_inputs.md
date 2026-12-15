@@ -63,8 +63,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_spaceranger"),
     exdir = sr_dir
 )
-#> ℹ 2026-12-15 15:27:41 loading file
-#>   /github/home/.cache/R/BiocFileCache/4374ef38b36_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
+#> ℹ 2026-12-15 19:17:27 loading file
+#>   /github/home/.cache/R/BiocFileCache/4112b39312_visiumStitched_brain_spaceranger.zip%3Frlkey%3Dbdgjc6mgy1ierdad6h6v5g29c%26dl%3D1
 sample_info$spaceranger_dir <- file.path(
     sr_dir, sample_info$capture_area, "outs", "spatial"
 )
@@ -75,8 +75,8 @@ temp <- unzip(
     spatialLIBD::fetch_data("visiumStitched_brain_Fiji_out"),
     exdir = fiji_dir
 )
-#> ℹ 2026-12-15 15:27:44 loading file
-#>   /github/home/.cache/R/BiocFileCache/43749d0fb85_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
+#> ℹ 2026-12-15 19:17:29 loading file
+#>   /github/home/.cache/R/BiocFileCache/41174bf4f81_visiumStitched_brain_fiji_out.zip%3Frlkey%3Dptwal8f5zxakzejwd0oqw0lhj%26dl%3D1
 sample_info$fiji_xml_path <- temp[grep("xml$", temp)]
 sample_info$fiji_image_path <- temp[grep("png$", temp)]
 
@@ -111,11 +111,11 @@ list.files(out_dir)
 #> [13] "V13B23-283_D1.png"                        
 #> [14] "bslib-bd8d237305e82e02288376a9dccd6d78"   
 #> [15] "downlit"                                  
-#> [16] "file32d5275750c0"                         
-#> [17] "file32d536441c37"                         
-#> [18] "file32d563e7c562"                         
-#> [19] "file32d575af3698"                         
-#> [20] "file32d5c7d05ba"                          
-#> [21] "file32d5dff9367"                          
-#> [22] "file32d5f4d2ad3"                          
+#> [16] "file32b112b7826c"                         
+#> [17] "file32b12649a926"                         
+#> [18] "file32b143ff81f"                          
+#> [19] "file32b144d9b519"                         
+#> [20] "file32b157253e17"                         
+#> [21] "file32b16ddde424"                         
+#> [22] "file32b17f2ac8a6"                         
 ```
