@@ -5,7 +5,7 @@
 
 <!-- badges: start -->
 
-[![DOI](https://zenodo.org/badge/709323164.svg)](https://zenodo.org/doi/10.5281/zenodo.13012339)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.13012339.svg)](https://doi.org/10.5281/zenodo.13012339)
 [![GitHub
 issues](https://img.shields.io/github/issues/LieberInstitute/visiumStitched)](https://github.com/LieberInstitute/visiumStitched/issues)
 [![GitHub
